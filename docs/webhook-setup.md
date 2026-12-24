@@ -47,7 +47,7 @@ spec:
     spec:
       containers:
       - name: provider
-        image: ghcr.io/rossigee/provider-namecheap:v0.7.6
+        image: ghcr.io/rossigee/provider-namecheap:v0.7.9
         env:
         # Enable webhook server
         - name: WEBHOOK_ENABLED
