@@ -51,11 +51,9 @@ func (c *Client) WithRetry(ctx context.Context, operation string, fn RetryableFu
 	var lastErr error
 
 	for attempt := 0; attempt <= config.MaxRetries; attempt++ {
-		// Create a new context with timeout for each attempt
-		attemptCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
-
-		err := fn(attemptCtx)
-		cancel()
+		// Use the caller's context so the response body can still be read
+		// after fn returns; the http.Client timeout bounds each request.
+		err := fn(ctx)
 
 		if err == nil {
 			if attempt > 0 {

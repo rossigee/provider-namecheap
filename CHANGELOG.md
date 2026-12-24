@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v0.7.9] - 2026-12-25
+
+### Fixed
+- Nil-check `ProviderConfigReference` before lookup in Domain, DNSRecord, and SSLCertificate controllers to avoid panics when the reference is unset.
+- Retry helper no longer cancels the per-attempt context before the caller can read the HTTP response body.
+
+### Changed
+- Built with Go 1.27.5 (previously 1.27.4).
+- Bumped Go module dependencies. `crossplane-runtime/v2` remains on the rossigee fork `v2.5.0-dev-5`.
+
 ## [v0.7.7] - 2026-11-12
 
 ### Changed
